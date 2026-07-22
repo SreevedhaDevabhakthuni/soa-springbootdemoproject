@@ -36,6 +36,10 @@ public class Patient
 	private String location;
 	@Column(nullable = false)
 	private String remarks;
+	@CreationTimestamp
+	private LocalDateTime createdAt;
+	@UpdateTimestamp
+	private LocalDateTime updatedAt;
 	
 	public long getId() {
 		return id;
@@ -91,8 +95,18 @@ public class Patient
 	public void setRemarks(String remarks) {
 		this.remarks = remarks;
 	}
-	
-	
+	public LocalDateTime getCreatedAt() {
+		return createdAt;
+	}
+	public void setCreatedAt(LocalDateTime createdAt) {
+		this.createdAt = createdAt;
+	}
+	public LocalDateTime getUpdatedAt() {
+		return updatedAt;
+	}
+	public void setUpdatedAt(LocalDateTime updatedAt) {
+		this.updatedAt = updatedAt;
+	}
 	@Override
 	public String toString() {
 		return "Patient [id=" + id + ", name=" + name + ", gender=" + gender + ", email=" + email + ", contact="
